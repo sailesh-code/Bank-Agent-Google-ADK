@@ -1,0 +1,36 @@
+{
+  "intent_id": "APP-2024-003",
+  "created_at": "2024-09-18T16:45:00Z",
+  "protocol_version": "WFAP-1.0",
+  "sender_name": "Risky Ventures LLC",
+  "sender_id": "RISKY-VENT-003",
+  "sender_contact_email": "owner@riskyventures.com",
+  "application_data": {
+    "purpose": "business expansion",
+    "amount_value": 75000.0,
+    "repayment_duration": 60,
+    "repayment_preference": "monthly",
+    "preferred_interest_rate": 12.0,
+    "drawdown_type": "single",
+    "collateral_description": "Limited personal assets",
+    "company_registration_number": "NV111222333",
+    "jurisdiction": "US",
+    "industry_code": "713",
+    "tax_id": "11-1222333",
+    "financials": {
+      "annual_revenue": 750000.0,
+      "net_income": -85000.0,
+      "assets_total": 400000.0,
+      "liabilities_total": 360000.0
+    },
+    "credit_report_ref": "EXP-2024-RV003",
+    "esg_certifications": "None",
+    "esg_reporting_url": "",
+    "regulatory_context_jurisdiction": "US-Nevada",
+    "regulatory_context_related_disclosure": "Gaming license pending",
+    "data_sharing_consent": true,
+    "signature": "OWNER_DIGITAL_SIGNATURE_HASH_GHI789",
+    "carbon_emissions": 50.0,
+    "annual_sales": 750000.0
+  }
+}

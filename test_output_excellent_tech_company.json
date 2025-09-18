@@ -1,0 +1,21 @@
+{
+  "offer_id": "d8124b0f-1836-430d-996f-bf9a9908f5fb",
+  "intent_id": "APP-2024-001",
+  "created_at": "2025-09-18T20:08:13Z",
+  "protocol_version": "WFAP-1.0",
+  "bank_agent_id": "WF-BANK-AGENT-001",
+  "bank_public_jwk_url": "https://api.yourbank.com/keys/public_key.json",
+  "status": "OFFER_EXTENDED",
+  "offer_terms": {
+    "amount_approved": 2500000,
+    "currency": "USD",
+    "interest_rate_annual": 8.5,
+    "carbon_adjusted_interest_rate_details": {
+      "base_rate": 7.5,
+      "risk_premium": 1.25,
+      "esg_discount": -0.25
+    },
+    "repayment_duration_months": 48,
+    "repayment_schedule": "amortizing"
+  }
+}

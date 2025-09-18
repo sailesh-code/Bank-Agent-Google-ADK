@@ -1,0 +1,36 @@
+{
+  "intent_id": "APP-2024-002",
+  "created_at": "2024-09-18T14:15:00Z",
+  "protocol_version": "WFAP-1.0",
+  "sender_name": "MidWest Manufacturing Corp",
+  "sender_id": "MWM-CORP-002",
+  "sender_contact_email": "finance@midwestmfg.com",
+  "application_data": {
+    "purpose": "working capital",
+    "amount_value": 1800000.0,
+    "repayment_duration": 36,
+    "repayment_preference": "monthly",
+    "preferred_interest_rate": 8.0,
+    "drawdown_type": "revolving",
+    "collateral_description": "Inventory and accounts receivable",
+    "company_registration_number": "IL987654321",
+    "jurisdiction": "US",
+    "industry_code": "336",
+    "tax_id": "98-7654321",
+    "financials": {
+      "annual_revenue": 8500000.0,
+      "net_income": 595000.0,
+      "assets_total": 12000000.0,
+      "liabilities_total": 6000000.0
+    },
+    "credit_report_ref": "EXP-2024-MWM002",
+    "esg_certifications": "ISO14001",
+    "esg_reporting_url": "https://midwestmfg.com/environmental-policy",
+    "regulatory_context_jurisdiction": "US-Illinois",
+    "regulatory_context_related_disclosure": "EPA compliance certificates current",
+    "data_sharing_consent": true,
+    "signature": "CFO_DIGITAL_SIGNATURE_HASH_DEF456",
+    "carbon_emissions": 1530.0,
+    "annual_sales": 8500000.0
+  }
+}

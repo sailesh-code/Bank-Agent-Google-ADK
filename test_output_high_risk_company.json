@@ -1,0 +1,94 @@
+{
+  "offer_id": null,
+  "intent_id": "APP-2024-003",
+  "created_at": "2024-09-18T22:10:00Z",
+  "protocol_version": "WFAP-1.0",
+  "bank_agent_id": "WF-BANK-AGENT-001",
+  "bank_public_jwk_url": "https://api.yourbank.com/keys/public_key.json",
+  "status": "APPLICATION_REJECTED",
+  "applicant": {
+    "company_name": "Risky Ventures LLC",
+    "application_id": "APP-2024-003"
+  },
+  "rejection_details": {
+    "overall_status": "FAIL",
+    "assessment_summary": "Passed 2/6 initial risk checks",
+    "failed_checks": [
+      {
+        "check": "Loan Amount Limits",
+        "status": "FAIL",
+        "reason": "Requested amount $75,000.00 is below minimum $100,000.00",
+        "requested_amount": 75000.0,
+        "min_limit": 100000.0
+      },
+      {
+        "check": "Minimum Revenue Requirement",
+        "status": "FAIL",
+        "reason": "Annual revenue $750,000.00 is below minimum $1,000,000.00",
+        "annual_revenue": 750000.0,
+        "minimum_required": 1000000.0
+      },
+      {
+        "check": "Debt-to-Asset Ratio",
+        "status": "FAIL",
+        "reason": "Debt-to-asset ratio 90.00% exceeds maximum 80.00%",
+        "debt_to_asset_ratio": 0.9,
+        "max_acceptable_ratio": 0.8,
+        "total_assets": 400000.0,
+        "total_liabilities": 360000.0
+      },
+      {
+        "check": "Basic Financial Health",
+        "status": "FAIL",
+        "reason": "Multiple financial health concerns identified",
+        "issues": [
+          "Company is not profitable (Net Income: $-85,000.00)"
+        ],
+        "annual_revenue": 750000.0,
+        "net_income": -85000.0,
+        "total_assets": 400000.0,
+        "total_liabilities": 360000.0,
+        "equity": 40000.0
+      }
+    ],
+    "passed_checks": [
+      {
+        "check": "Industry Eligibility",
+        "status": "PASS",
+        "reason": "Industry 'gambling' is acceptable",
+        "industry_code": "713",
+        "risk_level": "very_high"
+      },
+      {
+        "check": "Jurisdiction Eligibility",
+        "status": "PASS",
+        "reason": "Jurisdiction 'US' is acceptable",
+        "jurisdiction": "US"
+      }
+    ],
+    "rejection_reasons": [
+      "Requested amount $75,000.00 is below minimum $100,000.00",
+      "Annual revenue $750,000.00 is below minimum $1,000,000.00",
+      "Debt-to-asset ratio 90.00% exceeds maximum 80.00%",
+      "Multiple financial health concerns identified"
+    ]
+  },
+  "recommendations": {
+    "improvement_areas": [
+      "Increase annual revenue to meet minimum requirements",
+      "Improve debt-to-asset ratio",
+      "Demonstrate profitability",
+      "Consider higher loan amount to meet minimum threshold"
+    ],
+    "reapplication_guidance": "Address the failed criteria and reapply after 6 months",
+    "alternative_products": [
+      "Secured business credit card",
+      "Equipment financing with higher down payment"
+    ]
+  },
+  "contact_information": {
+    "relationship_manager": "Commercial Lending Team",
+    "phone": "+1-800-BANK-BIZ",
+    "email": "commercial.lending@yourbank.com"
+  }
+}

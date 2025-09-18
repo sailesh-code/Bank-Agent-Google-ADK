@@ -1,0 +1,36 @@
+{
+  "intent_id": "APP-2024-001",
+  "created_at": "2024-09-18T10:30:00Z",
+  "protocol_version": "WFAP-1.0",
+  "sender_name": "TechFlow Innovations Inc",
+  "sender_id": "TECH-FLOW-001",
+  "sender_contact_email": "cfo@techflow.com",
+  "application_data": {
+    "purpose": "equipment purchase",
+    "amount_value": 2500000.0,
+    "repayment_duration": 48,
+    "repayment_preference": "monthly",
+    "preferred_interest_rate": 6.5,
+    "drawdown_type": "single",
+    "collateral_description": "High-tech manufacturing equipment valued at $4M",
+    "company_registration_number": "DEL123456789",
+    "jurisdiction": "US",
+    "industry_code": "541",
+    "tax_id": "12-3456789",
+    "financials": {
+      "annual_revenue": 45000000.0,
+      "net_income": 9000000.0,
+      "assets_total": 60000000.0,
+      "liabilities_total": 12000000.0
+    },
+    "credit_report_ref": "EXP-2024-TF001",
+    "esg_certifications": "B-CORP,ISO14001,CARBON NEUTRAL",
+    "esg_reporting_url": "https://techflow.com/sustainability-report-2024",
+    "regulatory_context_jurisdiction": "US-Delaware",
+    "regulatory_context_related_disclosure": "SOX compliant public company",
+    "data_sharing_consent": true,
+    "signature": "CFO_DIGITAL_SIGNATURE_HASH_ABC123",
+    "carbon_emissions": 450.0,
+    "annual_sales": 45000000.0
+  }
+}
