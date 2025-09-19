@@ -54,13 +54,17 @@ def test_loan_offer_json_generation():
     print(f"  Duration: {mock_duration_result['duration_decision']['final_approved_duration_months']} months")
     
     try:
+        # Generate a mock ESG impact summary (in real usage, LLM generates this)
+        mock_esg_summary = "We are pleased to offer these favorable terms in recognition of Test Corporation's excellent ESG profile. Your sustainability initiatives and efficient environmental performance have earned you a significant discount on your interest rate. This line of credit will support your continued sustainable operations and positive impact."
+        
         # Call the tool
         result = generate_loan_offer_json(
             intent_id="APP-TEST-001",
             sender_name="Test Corporation",
             interest_rate_result=mock_interest_result,
             approved_amount_result=mock_amount_result,
-            duration_result=mock_duration_result
+            duration_result=mock_duration_result,
+            esg_impact_summary=mock_esg_summary
         )
         
         print("\n📤 Generated Loan Offer JSON:")

@@ -25,12 +25,10 @@
     },
     "credit_report_ref": "EXP-2024-TF001",
     "esg_certifications": "B-CORP,ISO14001,CARBON NEUTRAL",
-    "esg_reporting_url": "https://techflow.com/sustainability-report-2024",
+    "esg_reporting_url": "https://gist.githubusercontent.com/sailesh-code/2945c383afdec2072e0d37e2068e5e43/raw/3a830fef86af03765ba36d20bcd337067db8c018/esg_report_excellent_company.txt",
     "regulatory_context_jurisdiction": "US-Delaware",
     "regulatory_context_related_disclosure": "SOX compliant public company",
     "data_sharing_consent": true,
-    "signature": "CFO_DIGITAL_SIGNATURE_HASH_ABC123",
-    "carbon_emissions": 450.0,
-    "annual_sales": 45000000.0
+    "signature": "CFO_DIGITAL_SIGNATURE_HASH_ABC123"
   }
 }

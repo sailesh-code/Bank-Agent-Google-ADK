@@ -29,8 +29,6 @@
     "regulatory_context_jurisdiction": "US-Illinois",
     "regulatory_context_related_disclosure": "EPA compliance certificates current",
     "data_sharing_consent": true,
-    "signature": "CFO_DIGITAL_SIGNATURE_HASH_DEF456",
-    "carbon_emissions": 1530.0,
-    "annual_sales": 8500000.0
+    "signature": "CFO_DIGITAL_SIGNATURE_HASH_DEF456"
   }
 }

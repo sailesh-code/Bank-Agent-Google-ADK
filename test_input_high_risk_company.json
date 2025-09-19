@@ -29,8 +29,6 @@
     "regulatory_context_jurisdiction": "US-Nevada",
     "regulatory_context_related_disclosure": "Gaming license pending",
     "data_sharing_consent": true,
-    "signature": "OWNER_DIGITAL_SIGNATURE_HASH_GHI789",
-    "carbon_emissions": 50.0,
-    "annual_sales": 750000.0
+    "signature": "OWNER_DIGITAL_SIGNATURE_HASH_GHI789"
   }
 }

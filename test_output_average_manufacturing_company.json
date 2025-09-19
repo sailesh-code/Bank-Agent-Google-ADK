@@ -1,21 +1,22 @@
 {
-  "offer_id": "9943e130-db6f-4424-b162-3b3167dd8592",
+  "offer_id": "8706d0ec-02fb-4d49-b51d-d4bd45d7288e",
   "intent_id": "APP-2024-002",
-  "created_at": "2025-09-18T20:08:13Z",
+  "created_at": "2025-09-19T04:39:02Z",
   "protocol_version": "WFAP-1.0",
   "bank_agent_id": "WF-BANK-AGENT-001",
   "bank_public_jwk_url": "https://api.yourbank.com/keys/public_key.json",
   "status": "OFFER_EXTENDED_WITH_MODIFICATIONS",
   "offer_terms": {
-    "amount_approved": 1189999,
+    "amount_approved": 1402499,
     "currency": "USD",
-    "interest_rate_annual": 10.25,
+    "interest_rate_annual": 9.75,
     "carbon_adjusted_interest_rate_details": {
       "base_rate": 7.5,
       "risk_premium": 2.75,
-      "esg_discount": -0.0
+      "esg_discount": -0.5
     },
     "repayment_duration_months": 27,
     "repayment_schedule": "amortizing"
-  }
+  },
+  "esg_impact_summary": "We are pleased to offer these favorable terms in recognition of MidWest Manufacturing Corp's excellent ESG profile. Your sustainability certifications and efficient carbon performance have earned you a meaningful discount on your interest rate. This line of credit will support your continued sustainable growth and positive environmental impact."
 }

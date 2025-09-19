@@ -1,8 +1,69 @@
 import sys
 import os
+import requests
+import re
 sys.path.append(os.path.dirname(os.path.dirname(__file__)))
 from bank_policies_config import BANK_POLICIES
 from typing import Dict, Any, List
+
+
+def fetch_carbon_emissions_from_esg_report(esg_reporting_url: str) -> float:
+    """
+    Fetch carbon emissions data from ESG report URL.
+    
+    Args:
+        esg_reporting_url: URL to the ESG report (e.g., GitHub Gist)
+    
+    Returns:
+        Carbon emissions value in tons CO2e
+    """
+    
+    if not esg_reporting_url or esg_reporting_url.lower() in ["", "none", "null"]:
+        return 0.0  # Default to 0 if no URL provided
+    
+    try:
+        # Fetch the ESG report content
+        response = requests.get(esg_reporting_url, timeout=10)
+        response.raise_for_status()
+        
+        content = response.text
+        
+        # Parse carbon emissions from the content
+        # Look for patterns like "Carbon Emissions = 450" or "Carbon Emissions: 450"
+        patterns = [
+            r'Carbon\s+Emissions\s*[=:]\s*(\d+(?:\.\d+)?)',
+            r'carbon\s+emissions\s*[=:]\s*(\d+(?:\.\d+)?)',
+            r'Total\s+Emissions\s*[=:]\s*(\d+(?:\.\d+)?)',
+            r'total\s+emissions\s*[=:]\s*(\d+(?:\.\d+)?)',
+            r'CO2\s+Emissions\s*[=:]\s*(\d+(?:\.\d+)?)',
+            r'co2\s+emissions\s*[=:]\s*(\d+(?:\.\d+)?)'
+        ]
+        
+        for pattern in patterns:
+            match = re.search(pattern, content, re.IGNORECASE)
+            if match:
+                emissions_value = float(match.group(1))
+                return emissions_value
+        
+        # If no pattern matches, try to find any number that might be emissions
+        # This is a fallback - look for standalone numbers
+        numbers = re.findall(r'\b(\d+(?:\.\d+)?)\b', content)
+        if numbers:
+            # Take the first number found as a fallback
+            return float(numbers[0])
+        
+        # If nothing found, return 0
+        return 0.0
+        
+    except requests.RequestException as e:
+        print(f"Warning: Failed to fetch ESG report from {esg_reporting_url}: {str(e)}")
+        return 0.0  # Return 0 if URL fetch fails
+    except ValueError as e:
+        print(f"Warning: Failed to parse carbon emissions from ESG report: {str(e)}")
+        return 0.0
+    except Exception as e:
+        print(f"Warning: Unexpected error fetching ESG report: {str(e)}")
+        return 0.0
 
 
 def perform_initial_risk_assessment(
@@ -300,7 +361,7 @@ def check_basic_financial_health(annual_revenue: float, net_income: float,
     if net_income <= 0:
         issues.append(f"Company is not profitable (Net Income: ${net_income:,.2f})")
     
-    # Check if revenue matches annual sales (basic consistency check)
+    # Check if annual revenue is positive
     if annual_revenue <= 0:
         issues.append("Annual revenue must be positive")
     
@@ -352,7 +413,6 @@ def calculate_interest_rate_and_offer(
     financials_liabilities_total: float,
     esg_certifications: str,
     collateral_description: str,
-    carbon_emissions: float,
     esg_reporting_url: str
 ) -> Dict[str, Any]:
     """
@@ -364,7 +424,10 @@ def calculate_interest_rate_and_offer(
     """
     
     try:
-        # Step 1: Calculate key financial metrics
+        # Step 1: Fetch carbon emissions from ESG report URL
+        carbon_emissions = fetch_carbon_emissions_from_esg_report(esg_reporting_url)
+        
+        # Step 2: Calculate key financial metrics
         metrics = calculate_financial_metrics(
             financials_annual_revenue,
             financials_net_income,
@@ -372,16 +435,16 @@ def calculate_interest_rate_and_offer(
             financials_liabilities_total
         )
         
-        # Step 2: Score each metric (1-5 scale)
+        # Step 3: Score each metric (1-5 scale)
         scores = calculate_risk_scores(metrics)
         
-        # Step 3: Calculate weighted risk score
+        # Step 4: Calculate weighted risk score
         weighted_score = calculate_weighted_risk_score(scores)
         
-        # Step 4: Determine risk premium based on score
+        # Step 5: Determine risk premium based on score
         risk_premium = get_risk_premium_from_score(weighted_score)
         
-        # Step 5: Calculate ESG discount using carbon-adjusted model
+        # Step 6: Calculate ESG discount using carbon-adjusted model
         esg_discount, esg_details = calculate_comprehensive_esg_discount(
             industry_code=industry_code,
             annual_revenue=financials_annual_revenue,
@@ -390,11 +453,11 @@ def calculate_interest_rate_and_offer(
             esg_reporting_url=esg_reporting_url
         )
         
-        # Step 6: Calculate final interest rate
+        # Step 7: Calculate final interest rate
         base_rate = BANK_POLICIES.base_interest_rate
         final_interest_rate = base_rate + risk_premium - esg_discount
         
-        # Step 7: Generate comprehensive loan offer
+        # Step 8: Generate comprehensive loan offer
         loan_offer = generate_loan_offer(
             intent_id=intent_id,
             sender_name=sender_name,
@@ -1164,7 +1227,8 @@ def generate_loan_offer_json(
     sender_name: str,
     interest_rate_result: Dict[str, Any],
     approved_amount_result: Dict[str, Any],
-    duration_result: Dict[str, Any]
+    duration_result: Dict[str, Any],
+    esg_impact_summary: str
 ) -> Dict[str, Any]:
     """
     Generate comprehensive loan offer JSON response based on results from previous tools.
@@ -1188,21 +1252,31 @@ def generate_loan_offer_json(
         offer_id = str(uuid.uuid4())
         current_timestamp = datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
         
+        # Check for errors in input tool results first
+        if interest_rate_result.get('status') == 'ERROR':
+            raise Exception(f"Interest rate calculation failed: {interest_rate_result.get('error', 'Unknown error')}")
+        
+        if approved_amount_result.get('status') == 'ERROR':
+            raise Exception(f"Approved amount calculation failed: {approved_amount_result.get('error', 'Unknown error')}")
+            
+        if duration_result.get('status') == 'ERROR':
+            raise Exception(f"Duration calculation failed: {duration_result.get('error', 'Unknown error')}")
+        
         # Extract key data from tool results with error checking
         try:
             approved_amount = approved_amount_result['approval_decision']['final_approved_amount']
         except (KeyError, TypeError) as e:
-            raise Exception(f"Missing or invalid approved_amount_result structure: {e}")
+            raise Exception(f"Missing or invalid approved_amount_result structure: {e}. Result keys: {list(approved_amount_result.keys()) if isinstance(approved_amount_result, dict) else 'Not a dict'}")
             
         try:
             interest_rate = interest_rate_result['rate_calculation']['final_rate']
         except (KeyError, TypeError) as e:
-            raise Exception(f"Missing or invalid interest_rate_result structure: {e}")
+            raise Exception(f"Missing or invalid interest_rate_result structure: {e}. Result keys: {list(interest_rate_result.keys()) if isinstance(interest_rate_result, dict) else 'Not a dict'}")
             
         try:
             duration_months = duration_result['duration_decision']['final_approved_duration_months']
         except (KeyError, TypeError) as e:
-            raise Exception(f"Missing or invalid duration_result structure: {e}")
+            raise Exception(f"Missing or invalid duration_result structure: {e}. Result keys: {list(duration_result.keys()) if isinstance(duration_result, dict) else 'Not a dict'}")
         
         # Determine overall approval status
         try:
@@ -1218,7 +1292,7 @@ def generate_loan_offer_json(
         else:
             offer_status = "OFFER_EXTENDED"
         
-        # Build simplified loan offer JSON with only required fields
+        # Build simplified loan offer JSON with only required fields plus ESG impact summary
         loan_offer_json = {
             "offer_id": offer_id,
             "intent_id": intent_id,
@@ -1238,7 +1312,8 @@ def generate_loan_offer_json(
                 },
                 "repayment_duration_months": duration_months,
                 "repayment_schedule": "amortizing"
-            }
+            },
+            "esg_impact_summary": esg_impact_summary
         }
         
         return loan_offer_json

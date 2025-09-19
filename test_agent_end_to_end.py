@@ -40,13 +40,11 @@ def create_company_application_json(scenario_name: str) -> dict:
                 },
                 "credit_report_ref": "EXP-2024-TF001",
                 "esg_certifications": "B-CORP,ISO14001,CARBON NEUTRAL",
-                "esg_reporting_url": "https://techflow.com/sustainability-report-2024",
+                "esg_reporting_url": "https://gist.githubusercontent.com/sailesh-code/2945c383afdec2072e0d37e2068e5e43/raw/3a830fef86af03765ba36d20bcd337067db8c018/esg_report_excellent_company.txt",
                 "regulatory_context_jurisdiction": "US-Delaware",
                 "regulatory_context_related_disclosure": "SOX compliant public company",
                 "data_sharing_consent": True,
-                "signature": "CFO_DIGITAL_SIGNATURE_HASH_ABC123",
-                "carbon_emissions": 450.0,  # Very low for tech company
-                "annual_sales": 45000000.0
+                "signature": "CFO_DIGITAL_SIGNATURE_HASH_ABC123"
             }
         },
         
@@ -81,9 +79,7 @@ def create_company_application_json(scenario_name: str) -> dict:
                 "regulatory_context_jurisdiction": "US-Illinois",
                 "regulatory_context_related_disclosure": "EPA compliance certificates current",
                 "data_sharing_consent": True,
-                "signature": "CFO_DIGITAL_SIGNATURE_HASH_DEF456",
-                "carbon_emissions": 1530.0,  # 180 tons/$M (at benchmark)
-                "annual_sales": 8500000.0
+                "signature": "CFO_DIGITAL_SIGNATURE_HASH_DEF456"
             }
         },
 
@@ -118,9 +114,7 @@ def create_company_application_json(scenario_name: str) -> dict:
                 "regulatory_context_jurisdiction": "US-Nevada",
                 "regulatory_context_related_disclosure": "Gaming license pending",
                 "data_sharing_consent": True,
-                "signature": "OWNER_DIGITAL_SIGNATURE_HASH_GHI789",
-                "carbon_emissions": 50.0,
-                "annual_sales": 750000.0
+                "signature": "OWNER_DIGITAL_SIGNATURE_HASH_GHI789"
             }
         }
     }
@@ -184,7 +178,6 @@ def simulate_agent_interaction(company_json: dict) -> dict:
                 financials_liabilities_total=app_data['financials']['liabilities_total'],
                 esg_certifications=app_data['esg_certifications'],
                 collateral_description=app_data['collateral_description'],
-                carbon_emissions=app_data['carbon_emissions'],
                 esg_reporting_url=app_data['esg_reporting_url']
             )
             print(f"   Interest Rate: {interest_result['rate_calculation']['final_rate']}%")
@@ -211,13 +204,18 @@ def simulate_agent_interaction(company_json: dict) -> dict:
             )
             print(f"   Duration: {duration_result['duration_decision']['final_approved_duration_months']} months")
             
+            print("📄 STEP 4: Generate ESG Impact Summary")
+            # Simulate LLM-generated ESG summary (in real usage, the LLM will generate this)
+            esg_summary = f"We are pleased to offer these favorable terms in recognition of {company_json['sender_name']}'s excellent ESG profile. Your sustainability certifications and efficient carbon performance have earned you a meaningful discount on your interest rate. This line of credit will support your continued sustainable growth and positive environmental impact."
+            
             print("📄 STEP 5: Generate Loan Offer JSON")
             final_offer = generate_loan_offer_json(
                 intent_id=company_json['intent_id'],
                 sender_name=company_json['sender_name'],
                 interest_rate_result=interest_result,
                 approved_amount_result=amount_result,
-                duration_result=duration_result
+                duration_result=duration_result,
+                esg_impact_summary=esg_summary
             )
             
             print(f"   Offer Status: {final_offer['status']}")
